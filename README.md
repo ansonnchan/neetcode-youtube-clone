@@ -12,7 +12,7 @@ The application supports two core user journeys:
 ## Tech Stack
 
 - **Frontend:** Next.js, React, TypeScript
-- **Backend:** Firebase Functions
+- **Backend:** Express, Firebase Functions
 - **Authentication:** Firebase Auth
 - **Database:** Firestore
 - **Cloud Infrastructure:** Google Cloud Run, Cloud Storage, Pub/Sub
