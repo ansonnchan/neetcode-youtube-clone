@@ -31,3 +31,7 @@ The application supports two core user journeys:
 ## Acknowledgements
 
 Built while following the [NeetCode Full Stack Development Course](https://neetcode.io/).
+
+## Related Repositories
+
+- **[Course Notes](https://github.com/ansonnchan/neetcode-full-stack-development):** Lesson notes, technical explanations, and learning progress.
