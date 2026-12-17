@@ -1,37 +1,54 @@
 import express from "express";
-import ffmpeg from "fluent-ffmpeg"
+import {convertVideo, deleteProcessedVideo, deleteRawVideo, downloadRawVideo, setupDirectories, uploadProcessedVideo} from "./storage"
+
+setupDirectories()
 
 const app = express();
 app.use(express.json()) // middleware to handle parsing incoming JSON payloads into req.body
 
 
-app.post("/process-video", (req, res) => {
-    const inputFilePath = req.body.inputFilePath
-    const outputFilePath = req.body.outputFilePath
 
-    // Validate file paths
-    if (!inputFilePath || !outputFilePath) {
-        return res.status(400).send("Bad Request: Missing file paths.")
+app.post("/process-video", async (req, res) => {
+   // get the bucket name and file name from the Cloud Pub/Sub message
+   let data
+   try {
+    const message = Buffer.from(req.body.message.data, 'base64').toString('utf8')
+    data = JSON.parse(message)
+    if (!data.name) {
+        throw new Error("Invalid message paylod received")
     }
+   } catch (error) {
+    console.error(error)
+    return res.status(400).send("Bad Request: missing filename.")
+   }
 
-    if (typeof inputFilePath !== "string" || typeof outputFilePath !== "string") {
-        return res.status(400).send("Bad Request: Invalid file paths.")
-    }
+   const inputFileName = data.name
+   const outputFileName = `processed-${inputFileName}`
 
-    // converting video
+   // download the raw video from cloud storage
+   await downloadRawVideo(inputFileName)
 
-    // I believe ffmpeg handles file types well e.g .mp4, .mov should work
-    ffmpeg(inputFilePath)
-        .outputOptions("-vf", "scale=-1:360") // 360p
-        .on("end", () => {
-            return res.status(200).send("Video Processing finished successfully.")
-        })
-        .on("error", (err) => {
-            console.log(`An error occured: ${err.message}$`)
-            res.status(500).send(`Internal Server Error: ${err.message}`) // 500 as it's not necessarily a client error
-        })
-        .save(outputFilePath)
+   // convert the video to 360p
+   try {
+    await convertVideo(inputFileName, outputFileName)
+   } catch (error) {
+    await Promise.all([
+        deleteRawVideo(inputFileName), // delete the raw video from local storage if conversion fails
+        deleteProcessedVideo(outputFileName) // delete the processed video from local storage if conversion fails
+    ])
+    console.error(error)
+    return res.status(500).send("Internal Server Error: video conversion failed.")
+   }
 
+   // upload the processed video to cloud storage
+   await uploadProcessedVideo(outputFileName)
+
+   await Promise.all([
+    deleteRawVideo(inputFileName), // delete the raw video from local storage after processing
+    deleteProcessedVideo(outputFileName) // delete the processed video from local storage after processing
+   ])
+   
+   res.status(200).send("Video processed successfully.")
 })
 
 const port = process.env.PORT || 3000 // if no declared port, we can just use 3000 which is default I believe for most frameworks
