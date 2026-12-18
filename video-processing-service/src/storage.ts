@@ -4,8 +4,8 @@ import ffmpeg from 'fluent-ffmpeg'
 
 const storage = new Storage()
 
-const rawVideoBucketName = 'example-videos'; // where people upload videos to 
-const processedVideoBucketName = 'example-processed-videos' // where we upload videos to after processing
+const rawVideoBucketName = 'chanman-raw-videos'; // where people upload videos to 
+const processedVideoBucketName = 'chanman-processed-videos' // where we upload videos to after processing
 
 const localRawVideoPath = "./raw-videos"
 const localProcessedVideoPath = './processed-videos'
