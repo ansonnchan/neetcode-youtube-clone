@@ -8,6 +8,7 @@ import SignIn from "./sign-in";
 import { onAuthStateChangedListener } from "../firebase/firebase";
 import { useEffect, useState } from "react";
 import { User } from "firebase/auth/web-extension";
+import Upload from "./upload";
 
 
 export default function Navbar() {
@@ -27,6 +28,9 @@ export default function Navbar() {
             <Image width={1344} height={756} style={{ width : 150, height: "auto" }}
             src="/youtube-logo.png" alt="Youtube Logo"/>       
         </Link>
+        {
+            user && <Upload />
+        }
         <SignIn user={user}/>
         </nav>
     )
