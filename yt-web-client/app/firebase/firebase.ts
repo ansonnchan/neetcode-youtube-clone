@@ -20,4 +20,29 @@ const firebaseConfig = {
 const app = initializeApp(firebaseConfig);
 const analytics = getAnalytics(app);
 
-getAuth(app)
+const auth = getAuth(app)
+
+/**
+ * Signs the user in with a Google popup
+ * @returns A prmise that resolves with the user's credentials
+ */
+export function signInWithGoogle() {
+    return signInWithPopup(auth, new GoogleAuthProvider()) // actually, using firebase, we can do it with different providers like GitHub, Facebook etc. 
+}
+
+/**
+ * Signs the user out
+ * @returns A promise that resolves when the user is signed out
+ */
+export function signOut() {
+    return auth.signOut()
+} 
+
+/**
+ * Trigger a callback whenever the user's authentication state changes
+ * @param callback A function that takes a User object or null
+ * @returns A function that unsubscribes from the auth state changes
+ */
+export function onAuthStateChangedListener(callback: (user: User | null) => void) {
+    return onAuthStateChanged(auth, callback)
+}
