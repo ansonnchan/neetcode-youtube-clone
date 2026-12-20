@@ -30,6 +30,6 @@ function setVideo(videoId, videoMetadata) {
 function isVideoNew(videoId) {
     return __awaiter(this, void 0, void 0, function* () {
         const video = yield getVideo(videoId);
-        return (video === null || video === void 0 ? void 0 : video.status) === undefined || (video === null || video === void 0 ? void 0 : video.status) === 'processing';
+        return video === undefined;
     });
 }

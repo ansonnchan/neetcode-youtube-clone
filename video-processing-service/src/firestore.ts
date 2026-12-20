@@ -14,6 +14,7 @@ export interface VideoMetadata {
     description?: string,
     filename?: string,
     status?: 'processing' | 'processed',
+    thumbnailUrl?: string,
     createdAt: Timestamp
 }
 
@@ -31,6 +32,6 @@ export async function setVideo(
 
 export async function isVideoNew(videoId: string) {
     const video = await getVideo(videoId);
-    return video?.status === undefined || video?.status === 'processing';
+    return video === undefined;
 }
 

@@ -13,8 +13,9 @@ var __importDefault = (this && this.__importDefault) || function (mod) {
 };
 Object.defineProperty(exports, "__esModule", { value: true });
 const express_1 = __importDefault(require("express"));
+const firestore_1 = require("firebase-admin/firestore");
 const storage_1 = require("./storage");
-const firestore_1 = require("./firestore");
+const firestore_2 = require("./firestore");
 (0, storage_1.setupDirectories)();
 const app = (0, express_1.default)();
 app.use(express_1.default.json()); // middleware to handle parsing incoming JSON payloads into req.body
@@ -34,19 +35,20 @@ app.post("/process-video", (req, res) => __awaiter(void 0, void 0, void 0, funct
     }
     const inputFileName = data.name; // <UID>-<DATE>.<EXTENSION>
     const outputFileName = `processed-${inputFileName}`;
-    const videoId = inputFileName.split("-")[0]; // <UID>
-    if (!(0, firestore_1.isVideoNew)(videoId)) {
-        return res.status(400).send("Bad Request: video has already been processed or is currently being processed.");
+    const extensionSeparator = inputFileName.lastIndexOf(".");
+    const videoId = inputFileName.slice(0, extensionSeparator);
+    const uidSeparator = videoId.lastIndexOf("-");
+    const uid = videoId.slice(0, uidSeparator);
+    if (!(yield (0, firestore_2.isVideoNew)(videoId))) {
+        return res.status(200).send("Video is already processed or being processed.");
     }
-    else {
-        yield (0, firestore_1.setVideo)(videoId, {
-            id: videoId,
-            uid: videoId.split("-")[0],
-            filename: inputFileName,
-            status: 'processing',
-            createdAt: new Date()
-        });
-    }
+    yield (0, firestore_2.setVideo)(videoId, {
+        id: videoId,
+        uid,
+        filename: inputFileName,
+        status: 'processing',
+        createdAt: firestore_1.Timestamp.now()
+    });
     // download the raw video from cloud storage
     yield (0, storage_1.downloadRawVideo)(inputFileName);
     // convert the video to 360p
@@ -63,7 +65,7 @@ app.post("/process-video", (req, res) => __awaiter(void 0, void 0, void 0, funct
     }
     // upload the processed video to cloud storage
     yield (0, storage_1.uploadProcessedVideo)(outputFileName);
-    yield yield (0, firestore_1.setVideo)(videoId, {
+    yield (0, firestore_2.setVideo)(videoId, {
         status: 'processed',
         filename: outputFileName
     });

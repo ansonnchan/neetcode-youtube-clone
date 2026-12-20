@@ -26,19 +26,22 @@ app.post("/process-video", async (req, res) => {
 
    const inputFileName = data.name // <UID>-<DATE>.<EXTENSION>
    const outputFileName = `processed-${inputFileName}`
-   const videoId = inputFileName.split("-")[0] // <UID>
+   const extensionSeparator = inputFileName.lastIndexOf(".")
+   const videoId = inputFileName.slice(0, extensionSeparator)
+   const uidSeparator = videoId.lastIndexOf("-")
+   const uid = videoId.slice(0, uidSeparator)
 
-   if (!isVideoNew(videoId)) {
-    return res.status(400).send("Bad Request: video has already been processed or is currently being processed.")
-   } else {
-    await setVideo(videoId, {
-        id: videoId,
-        uid: videoId.split("-")[0],
-        filename: inputFileName,
-        status: 'processing',
-        createdAt: Timestamp.now()
-    })
+   if (!(await isVideoNew(videoId))) {
+    return res.status(200).send("Video is already processed or being processed.")
    }
+
+   await setVideo(videoId, {
+    id: videoId,
+    uid,
+    filename: inputFileName,
+    status: 'processing',
+    createdAt: Timestamp.now()
+   })
 
    // download the raw video from cloud storage
    await downloadRawVideo(inputFileName)
@@ -57,7 +60,7 @@ app.post("/process-video", async (req, res) => {
 
    // upload the processed video to cloud storage
    await uploadProcessedVideo(outputFileName)
-   await    await setVideo(videoId, {
+   await setVideo(videoId, {
     status: 'processed',
     filename: outputFileName
    })
