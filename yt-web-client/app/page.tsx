@@ -49,3 +49,5 @@ export default function Home() {
     </main>
   );
 }
+
+export const revalidate = 30; // Revalidate this page every 30 seconds to get new videos; reduces load on our get endpoint
