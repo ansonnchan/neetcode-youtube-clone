@@ -1,4 +1,5 @@
 import express from "express";
+import {Timestamp} from "firebase-admin/firestore";
 import {convertVideo, deleteProcessedVideo, deleteRawVideo, downloadRawVideo, setupDirectories, uploadProcessedVideo} from "./storage"
 import { isVideoNew, setVideo } from "./firestore";
 
@@ -35,7 +36,7 @@ app.post("/process-video", async (req, res) => {
         uid: videoId.split("-")[0],
         filename: inputFileName,
         status: 'processing',
-        createdAt: new Date() as unknown as FirebaseFirestore.Timestamp
+        createdAt: Timestamp.now()
     })
    }
 

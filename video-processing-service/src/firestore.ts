@@ -1,5 +1,5 @@
 import {applicationDefault, initializeApp} from "firebase-admin/app";
-import {getFirestore} from "firebase-admin/firestore";
+import {getFirestore, Timestamp} from "firebase-admin/firestore";
 
 initializeApp({credential: applicationDefault()});
 
@@ -14,7 +14,7 @@ export interface VideoMetadata {
     description?: string,
     filename?: string,
     status?: 'processing' | 'processed',
-    createdAt: FirebaseFirestore.Timestamp
+    createdAt: Timestamp
 }
 
 async function getVideo(videoId: string) {
