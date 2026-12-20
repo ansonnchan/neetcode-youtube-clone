@@ -4,13 +4,27 @@ import {initializeApp} from "firebase-admin/app";
 import {getFirestore} from "firebase-admin/firestore";
 import {getStorage} from "firebase-admin/storage";
 import {HttpsError, onCall} from "firebase-functions/v2/https";
+import {Timestamp} from "firebase-admin/firestore";
 
 initializeApp();
 
 const db = getFirestore();
 const storage = getStorage();
-
 const rawVideoBucketName = "chanman-raw-videos";
+
+
+const videoCollectionId = 'videos';
+
+export interface VideoMetadata {
+    id?: string,
+    title?: string,
+    uid?: string,
+    description?: string,
+    filename?: string,
+    status?: 'processing' | 'processed',
+    createdAt: Timestamp
+}
+
 
 export const createUser = functions.auth.user().onCreate(async (user) => {
   const userInfo = {
@@ -51,3 +65,9 @@ export const generateUploadUrl = onCall({maxInstances: 1}, async (request) => {
 
   return {url, filename};
 });
+
+// this is a naive approach because doesn't allow pagination, user preferences etc. but for the sake of this project, it is sufficient
+export const getVideos = onCall({maxInstances: 1}, async () => {
+    const snapshot = await db.collection(videoCollectionId).limit(10).get(); // can you see a bug here? 
+    return snapshot.docs.map((doc) => doc.data() as VideoMetadata);
+})
