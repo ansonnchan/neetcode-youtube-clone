@@ -1,5 +1,6 @@
 import express from "express";
 import {convertVideo, deleteProcessedVideo, deleteRawVideo, downloadRawVideo, setupDirectories, uploadProcessedVideo} from "./storage"
+import { isVideoNew, setVideo } from "./firestore";
 
 setupDirectories()
 
@@ -22,8 +23,21 @@ app.post("/process-video", async (req, res) => {
     return res.status(400).send("Bad Request: missing filename.")
    }
 
-   const inputFileName = data.name
+   const inputFileName = data.name // <UID>-<DATE>.<EXTENSION>
    const outputFileName = `processed-${inputFileName}`
+   const videoId = inputFileName.split("-")[0] // <UID>
+
+   if (!isVideoNew(videoId)) {
+    return res.status(400).send("Bad Request: video has already been processed or is currently being processed.")
+   } else {
+    await setVideo(videoId, {
+        id: videoId,
+        uid: videoId.split("-")[0],
+        filename: inputFileName,
+        status: 'processing',
+        createdAt: new Date() as unknown as FirebaseFirestore.Timestamp
+    })
+   }
 
    // download the raw video from cloud storage
    await downloadRawVideo(inputFileName)
@@ -42,6 +56,10 @@ app.post("/process-video", async (req, res) => {
 
    // upload the processed video to cloud storage
    await uploadProcessedVideo(outputFileName)
+   await    await setVideo(videoId, {
+    status: 'processed',
+    filename: outputFileName
+   })
 
    await Promise.all([
     deleteRawVideo(inputFileName), // delete the raw video from local storage after processing
