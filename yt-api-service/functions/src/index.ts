@@ -1,10 +1,9 @@
 import * as logger from "firebase-functions/logger";
 import * as functions from "firebase-functions/v1";
 import {initializeApp} from "firebase-admin/app";
-import {getFirestore} from "firebase-admin/firestore";
+import {getFirestore, Timestamp} from "firebase-admin/firestore";
 import {getStorage} from "firebase-admin/storage";
 import {HttpsError, onCall} from "firebase-functions/v2/https";
-import {Timestamp} from "firebase-admin/firestore";
 
 initializeApp();
 
@@ -13,7 +12,7 @@ const storage = getStorage();
 const rawVideoBucketName = "chanman-raw-videos";
 
 
-const videoCollectionId = 'videos';
+const videoCollectionId = "videos";
 
 export interface VideoMetadata {
     id?: string,
@@ -21,7 +20,7 @@ export interface VideoMetadata {
     uid?: string,
     description?: string,
     filename?: string,
-    status?: 'processing' | 'processed',
+    status?: "processing" | "processed",
     createdAt: Timestamp
 }
 
@@ -66,8 +65,13 @@ export const generateUploadUrl = onCall({maxInstances: 1}, async (request) => {
   return {url, filename};
 });
 
-// this is a naive approach because doesn't allow pagination, user preferences etc. but for the sake of this project, it is sufficient
+// This is a naive approach because it doesn't allow pagination or user
+// preferences, but it's sufficient for this project.
 export const getVideos = onCall({maxInstances: 1}, async () => {
-    const snapshot = await db.collection(videoCollectionId).limit(10).get(); // can you see a bug here? 
-    return snapshot.docs.map((doc) => doc.data() as VideoMetadata);
-})
+  // Can you see a bug here?
+  const snapshot = await db
+    .collection(videoCollectionId)
+    .limit(10)
+    .get();
+  return snapshot.docs.map((doc) => doc.data() as VideoMetadata);
+});
