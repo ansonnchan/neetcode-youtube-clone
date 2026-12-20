@@ -15,8 +15,10 @@ export default function Upload() {
 
     const handleUpload = async (file:File) => {
         try {
-                const response = await uploadVideo(file);
-                alert(`Video uploaded successfully! Response: ${JSON.stringify(response)}`);
+                const result = await uploadVideo(file);
+                alert(
+                    `Video uploaded successfully. Response: HTTP ${result.status} ${result.statusText}`
+                );
         } catch (error) {
             alert(`Failed to upload file: ${error}`);
         }
