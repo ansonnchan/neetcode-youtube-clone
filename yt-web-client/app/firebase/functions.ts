@@ -1,6 +1,6 @@
 import {getFunctions, httpsCallable} from "firebase/functions";
-
-const functions = getFunctions();
+import {Timestamp} from "firebase/firestore";
+import {functions} from "./firebase";
 
 type GenerateUploadUrlResponse = {
     url: string;
@@ -17,6 +17,19 @@ const generateUploadUrl = httpsCallable<
     {fileExtension: string},
     GenerateUploadUrlResponse
 >(functions, "generateUploadUrl");
+
+const getVideosFunction = httpsCallable(functions, "getVideos");
+
+export interface VideoMetadata {
+    id?: string,
+    title?: string,
+    uid?: string,
+    description?: string,
+    filename?: string,
+    status?: 'processing' | 'processed',
+    thumbnailUrl?: string,
+    createdAt: Timestamp
+}
 
 export async function uploadVideo(file: File): Promise<VideoUploadResult> {
     const fileExtension = file.name.split(".").pop();
@@ -49,3 +62,10 @@ export async function uploadVideo(file: File): Promise<VideoUploadResult> {
         statusText: uploadResponse.statusText,
     };
 }
+
+export async function getVideos() {
+    const response = await getVideosFunction() 
+    return response.data as VideoMetadata[];
+}
+
+

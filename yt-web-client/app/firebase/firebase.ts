@@ -7,6 +7,7 @@ import {
     onAuthStateChanged,
     User
  } from "firebase/auth";
+import { getFunctions } from "firebase/functions";
 
 const firebaseConfig = {
   apiKey: "AIzaSyCO1PUhbv9Tt2yb7lcnuTvHNYX030XxTqA",
@@ -21,6 +22,7 @@ const app = initializeApp(firebaseConfig);
 // const analytics = getAnalytics(app);
 
 const auth = getAuth(app)
+export const functions = getFunctions();
 
 /**
  * Signs the user in with a Google popup

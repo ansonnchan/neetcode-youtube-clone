@@ -25,8 +25,14 @@ export default function Navbar() {
     return (
         <nav className = {styles.nav}>
         <Link href= "/">
-            <Image width={1344} height={756} style={{ width : 150, height: "auto" }}
-            src="/youtube-logo.png" alt="Youtube Logo"/>       
+            <Image
+                width={1344}
+                height={756}
+                style={{ width: 150, height: "auto" }}
+                src="/youtube-logo.png"
+                alt="Youtube Logo"
+                loading="eager"
+            />
         </Link>
         {
             user && <Upload />

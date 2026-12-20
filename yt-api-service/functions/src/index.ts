@@ -21,6 +21,7 @@ export interface VideoMetadata {
     description?: string,
     filename?: string,
     status?: "processing" | "processed",
+    thumbnailUrl?: string,
     createdAt: Timestamp
 }
 
