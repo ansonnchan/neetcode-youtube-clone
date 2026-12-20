@@ -1,0 +1,51 @@
+.page {
+  box-sizing: border-box;
+  width: min(100%, 1056px);
+  margin: 0 auto;
+  padding: 32px 24px 64px;
+  flex: 1;
+  color: #0f0f0f;
+  font-family: var(--font-geist-sans), Arial, sans-serif;
+}
+
+.backLink {
+  display: inline-block;
+  margin-bottom: 20px;
+  color: #606060;
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.backLink:hover {
+  color: #0f0f0f;
+  text-decoration: underline;
+}
+
+.heading {
+  margin: 0 0 16px;
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.player {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  border: 0;
+  border-radius: 12px;
+  background: #0f0f0f;
+  object-fit: contain;
+}
+
+@media (max-width: 600px) {
+  .page {
+    padding: 24px 16px 40px;
+  }
+
+  .heading {
+    font-size: 20px;
+  }
+}
