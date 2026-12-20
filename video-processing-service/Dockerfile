@@ -1,5 +1,5 @@
 # use an official Node runtime as parent image
-FROM node:18 AS builder
+FROM node:22 AS builder
 
 # set the working directory in the container to /app
 WORKDIR /app
@@ -17,7 +17,7 @@ COPY . .
 RUN npm run build 
 
 # prod stage
-FROM node:18
+FROM node:22
 
 # install ffmpeg in the contaner
 RUN apt-get update && apt-get install -y ffmpeg
