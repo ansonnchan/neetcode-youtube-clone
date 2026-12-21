@@ -3,7 +3,10 @@
 A lightweight YouTube-style app built as part of the NeetCode Full Stack Development course. Browse and watch processed videos, or sign in to upload your own.
 
 Check it out [live here](https://yt-web-client-503678005687.us-central1.run.app)! 
-> Servers and resources may occasionally (or permanently 😔) be offline depending on available API credits. Sorry, I'm running on a student budget over here 😭😭
+> Servers and resources may occasionally (or permanently 😔) be offline depending on available API credits and my Google Cloud free trial duration. Sorry, I'm running on a student budget over here 😭😭
+
+ 
+> My Google Cloud free trial ends on March 27, 2027 so the app can be used until then. After that, to my understanding, all resources are wiped including the domain. 💔
 
 [![Next.js](https://img.shields.io/badge/Next.js-16-black?logo=next.js)](https://nextjs.org/)
 [![React](https://img.shields.io/badge/React-19-149eca?logo=react)](https://react.dev/)
