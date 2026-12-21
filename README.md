@@ -2,6 +2,9 @@
 
 A lightweight YouTube-style app built as part of the NeetCode Full Stack Development course. Browse and watch processed videos, or sign in to upload your own.
 
+Check it out [live here](https://yt-web-client-503678005687.us-central1.run.app)! 
+> Servers and resources may occasionally (or permanently 😔) be offline depending on available API credits. Sorry, I'm running on a student budget over here 😭😭
+
 [![Next.js](https://img.shields.io/badge/Next.js-16-black?logo=next.js)](https://nextjs.org/)
 [![React](https://img.shields.io/badge/React-19-149eca?logo=react)](https://react.dev/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5-3178c6?logo=typescript)](https://www.typescriptlang.org/)
@@ -10,7 +13,7 @@ A lightweight YouTube-style app built as part of the NeetCode Full Stack Develop
 
 ## Preview
 
-![NeetCode YouTube Clone preview](https://github.com/user-attachments/assets/c2b704d7-085c-4657-87bd-1374efb9da12)
+https://github.com/user-attachments/assets/5846c322-e9a3-4984-9cf7-228fb6c7d986
 
 ## Features
 
